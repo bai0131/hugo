@@ -5,10 +5,10 @@
   <div class="about-grid">
     <div class="about-main">
       <span class="tag">关于 / ABOUT</span>
-      <h1>你好，我是 {{ site.Params.author | default "Bai" }}，<br>一个喜欢<em>折腾</em>的普通人。</h1>
-      <p>这个站是我的个人刊物。没有宏大的主题，就是把日常折腾的东西记下来：给 Windows 做优化的工具、搭博客踩过的坑、用 AI 的心得。写下来，一是怕自己忘，二是万一对路过的人有用。</p>
-      <p>我相信很多事都是折腾出来的。先动手，再想明白；先做出来，再谈好不好。这个站本身就是这么来的——从第一篇测试开始，一点点长成现在的样子。</p>
-      <p>如果你也喜欢折腾，欢迎来 GitHub 看看，或者直接读文章。慢一点没关系，一直在动就行。</p>
+      <h1>你好，我是 {{ site.Params.author | default "Bai" }}。</h1>
+      <p>这个站是我的个人博客。没有宏大的主题，就是把日常做的东西记下来：给 Windows 做优化的工具、搭博客踩过的坑、用 AI 的心得。写下来，一是怕自己忘，二是万一对路过的人有用。</p>
+      <p>我相信很多事都是动手做出来的。先动手，再想明白；先做出来，再谈好不好。这个站本身就是这么来的——从第一篇测试开始，一点点长成现在的样子。</p>
+      <p>欢迎来 GitHub 看看我的项目，或者直接读文章。慢一点没关系，一直在动就行。</p>
     </div>
     <aside class="about-side">
       <div class="side-block">
@@ -17,7 +17,6 @@
           <li><span>名字</span><b>{{ site.Params.author | default "Bai" }}</b></li>
           <li><span>网站</span><a href="{{ site.BaseURL }}" target="_blank" rel="noopener">bxl666.top</a></li>
           <li><span>GitHub</span><a href="https://github.com/{{ $ghUser }}" target="_blank" rel="noopener">@{{ $ghUser }}</a></li>
-          <li><span>身份</span><b>喜欢折腾的普通人</b></li>
         </ul>
       </div>
       <div class="side-block">

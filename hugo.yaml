@@ -5,8 +5,8 @@ theme: "bxl_editorial"
 
 params:
   author: "Bai"
-  subtitle: "一个喜欢折腾的普通人"
-  description: "一个喜欢折腾的普通人的个人刊物。文章、项目和折腾记录，都在这里。"
+  subtitle: ""
+  description: "Bai 的个人博客。文章、开源项目与技术记录，都在这里。"
   github: "bai0131"
   twikooEnvId: "https://twikoo.bxl666.top"
   # 若需切换为 Giscus，将 enabled 改为 true 并填入你的 GitHub Discussions 配置：

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body class="{{ if .IsHome }}is-home{{ else if and .IsPage (eq .Section "posts") }}is-reader{{ else }}is-page{{ end }}">
+  <div id="progress" aria-hidden="true"></div>
+  {{- partial "header.html" . -}}
+  <main class="site-main">
+    {{- block "main" . }}{{ end -}}
+  </main>
+  {{- partial "footer.html" . -}}
+  {{- partial "scripts.html" . -}}
+</body>
+</html>

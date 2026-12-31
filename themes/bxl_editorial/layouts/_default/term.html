@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- $posts := .Pages.ByDate.Reverse -}}
+<div class="wrap">
+  <section class="editorial-sec editorial-sec--top">
+    <div class="sec-head">
+      <h2>{{ .Title }}</h2>
+      <span class="en">Category</span>
+      <a class="more" href="{{ "/posts/" | relURL }}">全部文章 →</a>
+    </div>
+    <div class="article-index">
+      {{- range $i, $p := $posts -}}
+        {{- partial "article_row.html" (dict "page" $p "index" (add $i 1)) -}}
+      {{- end -}}
+    </div>
+  </section>
+</div>
+{{ end }}

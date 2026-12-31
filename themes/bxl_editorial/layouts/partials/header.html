@@ -1,0 +1,65 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $issueNum := printf "%02d" (len $posts) -}}
+<div class="topbar">
+  <div class="wrap">
+    <span id="today" class="topbar-date">—</span>
+    <span class="topbar-pub">BXL666<b>.TOP</b> · 个人刊物 · NO.{{ $issueNum }}</span>
+    <button id="themeBtn" type="button" aria-label="切换明暗主题">☾ 夜间版</button>
+  </div>
+</div>
+
+<header class="masthead{{ if not (or .IsHome (eq .RelPermalink "/home/")) }} masthead--compact{{ end }}">
+  <div class="kicker">Est. by {{ site.Params.author | default "Bai" }} · A Personal Journal · Issue {{ $issueNum }}</div>
+  <div class="masthead-title">
+    <a href="{{ "/" | relURL }}">{{ site.Title }}<span class="dot">.</span></a>
+  </div>
+  <p class="sub">一 个 喜 欢 折 腾 的 普 通 人</p>
+  <div><span class="seal" aria-hidden="true">白</span></div>
+</header>
+<div class="rule-double"></div>
+
+<nav class="main-nav" aria-label="主导航">
+  <div class="wrap main-nav__inner">
+    <a class="main-nav__brand" href="{{ "/" | relURL }}">{{ site.Title }}<span class="dot">.</span></a>
+
+    <div class="main-nav__links">
+      {{- range site.Menus.main -}}
+        {{- $isActive := false -}}
+        {{- if eq .URL "/" -}}
+          {{- $isActive = or $.IsHome (eq $.RelPermalink "/home/") -}}
+        {{- else if eq .URL "/posts/" -}}
+          {{- $isActive = or (eq $.RelPermalink "/posts/") (eq $.Section "posts") (eq $.Kind "taxonomy") (eq $.Kind "term") -}}
+        {{- else -}}
+          {{- $isActive = eq $.RelPermalink .URL -}}
+        {{- end -}}
+        <a href="{{ .URL | relURL }}" class="nav-link{{ if $isActive }} active{{ end }}">{{ .Name }}</a>
+      {{- end -}}
+    </div>
+
+    <span class="spacer"></span>
+    <a class="gh" href="https://github.com/{{ site.Params.github | default "bai0131" }}" target="_blank" rel="noopener">github.com/{{ site.Params.github | default "bai0131" }} ↗</a>
+
+    <button class="hamburger" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileDrawer">
+      <span class="hamburger__bar"></span>
+      <span class="hamburger__bar"></span>
+      <span class="hamburger__bar"></span>
+    </button>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <div class="wrap mobile-drawer__inner">
+      {{- range site.Menus.main -}}
+        {{- $isActive := false -}}
+        {{- if eq .URL "/" -}}
+          {{- $isActive = or $.IsHome (eq $.RelPermalink "/home/") -}}
+        {{- else if eq .URL "/posts/" -}}
+          {{- $isActive = or (eq $.RelPermalink "/posts/") (eq $.Section "posts") (eq $.Kind "taxonomy") (eq $.Kind "term") -}}
+        {{- else -}}
+          {{- $isActive = eq $.RelPermalink .URL -}}
+        {{- end -}}
+        <a href="{{ .URL | relURL }}" class="mobile-drawer__link{{ if $isActive }} active{{ end }}">{{ .Name }}</a>
+      {{- end -}}
+      <a class="mobile-drawer__link mobile-drawer__gh" href="https://github.com/{{ site.Params.github | default "bai0131" }}" target="_blank" rel="noopener">GitHub · @{{ site.Params.github | default "bai0131" }} ↗</a>
+    </div>
+  </div>
+</nav>

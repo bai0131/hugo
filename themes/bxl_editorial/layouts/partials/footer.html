@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="f-title">{{ site.Title }}<span>.</span></div>
+      <p>一个喜欢折腾的普通人的个人刊物。文章、项目和折腾记录，都在这里。</p>
+    </div>
+    <div class="f-links">
+      <a href="{{ "/posts/" | relURL }}">文章目录</a>
+      <a href="{{ "/tools/" | relURL }}">项目</a>
+      <a href="{{ "/about/" | relURL }}">关于</a>
+    </div>
+    <div class="f-links">
+      <a href="https://github.com/{{ site.Params.github | default "bai0131" }}" target="_blank" rel="noopener">GitHub · @{{ site.Params.github | default "bai0131" }} ↗</a>
+      <a href="{{ site.BaseURL }}" target="_blank" rel="noopener">bxl666.top ↗</a>
+    </div>
+  </div>
+  <div class="colophon">
+    <div class="wrap">
+      <span>© {{ now.Year }} {{ site.Title }} · 版权所有</span>
+      <span>黑白纸面 · 一抹朱红</span>
+    </div>
+  </div>
+</footer>

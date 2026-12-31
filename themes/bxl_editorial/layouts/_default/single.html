@@ -1,0 +1,120 @@
+{{ define "main" }}
+{{- if eq .RelPermalink "/about/" -}}
+{{- $ghUser := site.Params.github | default "bai0131" -}}
+<div class="wrap">
+  <div class="about-grid">
+    <div class="about-main">
+      <span class="tag">关于 / ABOUT</span>
+      <h1>你好，我是 {{ site.Params.author | default "Bai" }}，<br>一个喜欢<em>折腾</em>的普通人。</h1>
+      <p>这个站是我的个人刊物。没有宏大的主题，就是把日常折腾的东西记下来：给 Windows 做优化的工具、搭博客踩过的坑、用 AI 的心得。写下来，一是怕自己忘，二是万一对路过的人有用。</p>
+      <p>我相信很多事都是折腾出来的。先动手，再想明白；先做出来，再谈好不好。这个站本身就是这么来的——从第一篇测试开始，一点点长成现在的样子。</p>
+      <p>如果你也喜欢折腾，欢迎来 GitHub 看看，或者直接读文章。慢一点没关系，一直在动就行。</p>
+    </div>
+    <aside class="about-side">
+      <div class="side-block">
+        <h3>名片 / CARD</h3>
+        <ul class="kv">
+          <li><span>名字</span><b>{{ site.Params.author | default "Bai" }}</b></li>
+          <li><span>网站</span><a href="{{ site.BaseURL }}" target="_blank" rel="noopener">bxl666.top</a></li>
+          <li><span>GitHub</span><a href="https://github.com/{{ $ghUser }}" target="_blank" rel="noopener">@{{ $ghUser }}</a></li>
+          <li><span>身份</span><b>喜欢折腾的普通人</b></li>
+        </ul>
+      </div>
+      <div class="side-block">
+        <h3>近况 / NOW</h3>
+        <ul class="now-list">
+          <li>维护 BaiWindowsTools</li>
+          <li>给这个博客换一副新面孔</li>
+          <li>继续折腾 AI 工具链</li>
+        </ul>
+      </div>
+      <div class="side-block">
+        <h3>本站 / COLOPHON</h3>
+        <p>本站以 Hugo 构建、静态托管。排版取杂志编辑风：黑白纸面，一抹朱红，衬线标题。没有花哨的东西，打开就是字。</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="editorial-sec">
+    <div class="sec-head">
+      <h2>技术栈索引</h2>
+      <span class="en">Index of Tools</span>
+    </div>
+    {{- partial "tech_index.html" . -}}
+  </section>
+
+  {{- if .Content -}}
+  <section class="editorial-sec about-notes">
+    <div class="sec-head">
+      <h2>建站记录</h2>
+      <span class="en">Site Notes</span>
+    </div>
+    <div class="prose about-prose">
+      {{ .Content }}
+    </div>
+  </section>
+  {{- end -}}
+</div>
+
+{{- else -}}
+{{- $cat := "随记" -}}
+{{- with .Params.categories -}}{{ $cat = index . 0 }}{{- end -}}
+<article class="reader">
+  <div class="crumb">
+    <a href="{{ "/posts/" | relURL }}">← 文章目录</a>
+    <span>/</span>
+    <span>{{ $cat }}</span>
+  </div>
+
+  <h1 class="reader-title">{{ trim .Title " " }}</h1>
+
+  <div class="byline">
+    <span>作者 <b>{{ .Params.author | default (site.Params.author | default "Bai") }}</b></span>
+    <span>栏目 <b>{{ $cat }}</b></span>
+    <span>刊于 <b>{{ .Date.Format "2006 年 01 月 02 日" }}</b></span>
+    <span>约 <b>{{ .WordCount }}</b> 字</span>
+  </div>
+
+  <div class="prose reader-body">
+    {{ .Content }}
+  </div>
+
+  {{- with .Params.tags -}}
+  <div class="article-tags">
+    <span class="mono">TAGS</span>
+    <div class="chips">
+      {{- range . -}}<span>#{{ . }}</span>{{- end -}}
+    </div>
+  </div>
+  {{- end -}}
+
+  <div class="endmark">· 完 ·</div>
+
+  {{- $prev := .NextInSection -}}
+  {{- $next := .PrevInSection -}}
+  {{- if or $prev $next -}}
+  <nav class="pager" aria-label="上下篇导航">
+    {{- with $prev -}}
+    <a class="pager-item" href="{{ .RelPermalink }}">
+      <small>← 上一篇</small>
+      <b>{{ trim .Title " " }}</b>
+    </a>
+    {{- else -}}
+    <span class="pager-empty"></span>
+    {{- end -}}
+
+    {{- with $next -}}
+    <a class="pager-item next" href="{{ .RelPermalink }}">
+      <small>下一篇 →</small>
+      <b>{{ trim .Title " " }}</b>
+    </a>
+    {{- else -}}
+    <span class="pager-empty"></span>
+    {{- end -}}
+  </nav>
+  {{- end -}}
+
+  {{- partial "comments.html" . -}}
+</article>
+{{- end -}}
+{{ end }}

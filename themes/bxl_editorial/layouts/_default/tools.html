@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="editorial-sec editorial-sec--top">
+    <div class="sec-head">
+      <h2>项目</h2>
+      <span class="en">Projects</span>
+    </div>
+    <p class="section-intro">折腾出来的东西都放在这里。工具、网站，还有一些没做完的想法——做完的写成文章，没做完的先记在 GitHub 上。</p>
+    {{- partial "project_cards.html" . -}}
+  </section>
+
+  <section class="editorial-sec">
+    <div class="sec-head">
+      <h2>技术栈索引</h2>
+      <span class="en">Index of Tools</span>
+    </div>
+    {{- partial "tech_index.html" . -}}
+  </section>
+</div>
+{{ end }}

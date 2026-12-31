@@ -1,0 +1,4 @@
+name = 'bxl_editorial'
+license = 'MIT'
+description = 'Magazine editorial theme for Bai Blog'
+min_version = '0.120.0'

@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- $posts := .Pages.ByDate.Reverse -}}
+{{- $cats := slice -}}
+{{- range $posts -}}
+  {{- $c := "随记" -}}
+  {{- with .Params.categories -}}{{ $c = index . 0 }}{{- end -}}
+  {{- if not (in $cats $c) -}}
+    {{- $cats = $cats | append $c -}}
+  {{- end -}}
+{{- end -}}
+
+<div class="wrap">
+  <section class="editorial-sec editorial-sec--top">
+    <div class="sec-head">
+      <h2>{{ if eq .Section "posts" }}全部文章{{ else }}{{ .Title }}{{ end }}</h2>
+      <span class="en">{{ if eq .Section "posts" }}All Articles{{ else }}Archive{{ end }}</span>
+      <span class="more-count mono" id="articleCount">共 {{ len $posts }} 篇</span>
+    </div>
+
+    <div class="tools" id="articleTools">
+      <div class="filter-group" role="tablist" aria-label="按分类筛选">
+        <button class="fbtn on" type="button" data-cat="全部">全部</button>
+        {{- range $cats -}}
+        <button class="fbtn" type="button" data-cat="{{ . }}">{{ . }}</button>
+        {{- end -}}
+      </div>
+      <input id="articleSearch" type="search" placeholder="搜索文章标题、摘要或标签…" aria-label="搜索文章">
+    </div>
+
+    <div class="article-index" id="articleRows">
+      {{- range $i, $p := $posts -}}
+        {{- partial "article_row.html" (dict "page" $p "index" (add $i 1)) -}}
+      {{- end -}}
+    </div>
+    <div class="empty" id="articleEmpty" hidden>这一栏暂时没有匹配的文章，换个关键词试试。</div>
+  </section>
+</div>
+{{ end }}

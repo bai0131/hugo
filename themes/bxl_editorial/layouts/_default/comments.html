@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="wrap reader">
+  <div class="sec-head">
+    <h2>留言板</h2>
+    <span class="en">Guestbook</span>
+  </div>
+  <p class="section-intro">路过的话，可以在这里留一句话。</p>
+  {{- partial "comments.html" . -}}
+</div>
+{{ end }}

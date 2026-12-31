@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="editorial-sec editorial-sec--top">
+    <div class="sec-head">
+      <h2>分类索引</h2>
+      <span class="en">Categories</span>
+    </div>
+    <div class="tech">
+      {{- range $i, $t := .Data.Terms.Alphabetical -}}
+      <div>
+        <b><a href="{{ $t.Page.RelPermalink }}">{{ $t.Page.Title }}</a></b>
+        <span>{{ printf "%02d" (add $i 1) }} · {{ $t.Count }} 篇</span>
+      </div>
+      {{- end -}}
+    </div>
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,30 @@
+{{- $p := .page -}}
+{{- $idx := printf "%02d" .index -}}
+{{- $cat := "随记" -}}
+{{- with $p.Params.categories -}}
+  {{- $cat = index . 0 -}}
+{{- end -}}
+{{- $rawSummary := $p.Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
+{{- $excerpt := $p.Description | default ($rawSummary | truncate 110) -}}
+{{- $tagsStr := "" -}}
+{{- with $p.Params.tags -}}
+  {{- $tagsStr = delimit . " " -}}
+{{- end -}}
+<a class="row" href="{{ $p.RelPermalink }}"
+   data-cat="{{ $cat }}"
+   data-search="{{ lower (printf "%s %s %s %s" $p.Title $excerpt $cat $tagsStr) }}">
+  <span class="no" aria-hidden="true">{{ $idx }}</span>
+  <span class="row-main">
+    <span class="row-title-line">
+      <h3>{{ trim $p.Title " " }}</h3>
+      <span class="row-leader" aria-hidden="true"></span>
+    </span>
+    {{- with $excerpt -}}
+    <p>{{ . }}</p>
+    {{- end -}}
+  </span>
+  <span class="meta">
+    <b>{{ $cat }}</b>
+    <span class="page-no">P.{{ $idx }} · {{ $p.Date.Format "2006.01.02" }}</span>
+  </span>
+</a>

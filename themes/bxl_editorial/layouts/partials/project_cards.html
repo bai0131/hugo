@@ -1,0 +1,54 @@
+{{- $toolsPage := site.GetPage "/tools" -}}
+{{- $t := cond (ne $toolsPage nil) $toolsPage.Params.tool dict -}}
+{{- $repoUrl := $t.repourl | default "https://github.com/bai0131/BaiWindowsTools" -}}
+{{- $dlUrl := $t.downloadurl | default $repoUrl -}}
+{{- $ver := $t.version | default "0.1.0" -}}
+{{- $ghUser := site.Params.github | default "bai0131" -}}
+<div class="grid">
+  <article class="card">
+    <span class="idx">P.01</span>
+    <h3>BaiWindowsTools</h3>
+    <p>给 Windows 做优化的工具。99 个模块、12 个分类，每一处修改都记下原值，随时一键还原。</p>
+    <div class="chips">
+      <span>Windows</span>
+      <span>优化工具</span>
+      <span>可还原</span>
+    </div>
+    <div class="foot">
+      <span>v{{ $ver }} · 99 模块</span>
+      <span class="foot-links">
+        <a href="{{ $dlUrl }}" target="_blank" rel="noopener">下载 ↗</a>
+        <a href="{{ $repoUrl }}" target="_blank" rel="noopener">GitHub ↗</a>
+      </span>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="idx">P.02</span>
+    <h3>Bai's Blog</h3>
+    <p>就是你现在看的这个站。用 Hugo 构建的个人刊物，黑白纸面与一抹朱红，记录文章、项目和折腾过程。</p>
+    <div class="chips">
+      <span>Hugo</span>
+      <span>静态站</span>
+      <span>个人博客</span>
+    </div>
+    <div class="foot">
+      <span>bxl666.top</span>
+      <a href="{{ site.BaseURL }}" target="_blank" rel="noopener">访问 ↗</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="idx">P.03</span>
+    <h3>更多折腾</h3>
+    <p>没做完的想法、实验性的小玩意儿，都先放在 GitHub 上。做完的会写成文章，没做完的欢迎围观。</p>
+    <div class="chips">
+      <span>GitHub</span>
+      <span>实验中</span>
+    </div>
+    <div class="foot">
+      <span>@{{ $ghUser }}</span>
+      <a href="https://github.com/{{ $ghUser }}" target="_blank" rel="noopener">去看看 ↗</a>
+    </div>
+  </article>
+</div>

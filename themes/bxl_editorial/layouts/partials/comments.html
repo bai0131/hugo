@@ -1,0 +1,59 @@
+<section class="comments-section" id="comments" aria-label="评论区">
+  <div class="sec-head">
+    <h2>评论</h2>
+    <span class="en">Comments</span>
+  </div>
+  {{- $giscus := site.Params.giscus -}}
+  {{- if and $giscus $giscus.enabled $giscus.repo $giscus.repoId $giscus.categoryId -}}
+  <div class="giscus-wrap"
+       data-repo="{{ $giscus.repo }}"
+       data-repo-id="{{ $giscus.repoId }}"
+       data-category="{{ $giscus.category | default "Announcements" }}"
+       data-category-id="{{ $giscus.categoryId }}"
+       data-mapping="{{ $giscus.mapping | default "pathname" }}"
+       data-lang="{{ $giscus.lang | default "zh-CN" }}">
+    <script>
+    (function(){
+      var wrap = document.currentScript.parentElement;
+      var theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.setAttribute('data-repo', wrap.dataset.repo);
+      s.setAttribute('data-repo-id', wrap.dataset.repoId);
+      s.setAttribute('data-category', wrap.dataset.category);
+      s.setAttribute('data-category-id', wrap.dataset.categoryId);
+      s.setAttribute('data-mapping', wrap.dataset.mapping);
+      s.setAttribute('data-strict', '0');
+      s.setAttribute('data-reactions-enabled', '1');
+      s.setAttribute('data-emit-metadata', '0');
+      s.setAttribute('data-input-position', 'top');
+      s.setAttribute('data-theme', theme);
+      s.setAttribute('data-lang', wrap.dataset.lang);
+      s.setAttribute('data-loading', 'lazy');
+      wrap.appendChild(s);
+    })();
+    </script>
+  </div>
+  {{- else -}}
+  <div id="tcomment" class="twikoo-wrap"></div>
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+  <script>
+  window.addEventListener('DOMContentLoaded', function() {
+    var tries = 0;
+    function boot() {
+      if (window.twikoo) {
+        window.twikoo.init({
+          envId: '{{ site.Params.twikooEnvId | default "https://twikoo.bxl666.top" }}',
+          el: '#tcomment'
+        });
+      } else if (tries++ < 40) {
+        setTimeout(boot, 150);
+      }
+    }
+    boot();
+  });
+  </script>
+  {{- end -}}
+</section>

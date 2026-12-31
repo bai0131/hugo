@@ -10,7 +10,7 @@
 
     <!-- ============ 产品头图区 ============ -->
     <header class="tool-hero">
-      <img class="tool-hero__icon" src="/img/baiwindowstools.ico" alt="{{ $t.name }} 应用图标" width="76" height="76">
+      <img class="tool-hero__icon" src="/img/baitweak.png" alt="{{ $t.name }} 应用图标" width="76" height="76">
       <div class="tool-hero__info">
         <span class="tag">PROJECT · P.01</span>
         <h1 class="tool-hero__name">{{ $t.name }}</h1>
@@ -63,7 +63,7 @@
       </div>
       <div class="tool-download">
         <a class="tool-btn tool-btn--primary js-download" href="{{ $t.downloadurl }}">
-          <span class="tool-btn__label">下载安装包</span>
+          <span class="tool-btn__label">下载绿色便携版</span>
           <span class="mono">↓</span>
         </a>
 
@@ -110,15 +110,15 @@
       <div class="tool-notice">
         <div class="tool-notice__head">
           <span class="mono">NOTICE</span>
-          <strong>安装包暂未做代码签名</strong>
+          <strong>便携包暂未做代码签名</strong>
         </div>
-        <p>Windows SmartScreen 可能提示「Windows 已保护你的电脑」。这是因为本项目的安装包未购买代码签名证书（个人项目成本较高），并非文件本身有问题。</p>
-        <p>继续安装的方法：在拦截提示窗口中点击「更多信息」，再点击「仍要运行」。</p>
-        <p>如需自行核对文件完整性，可在安装前用 PowerShell 执行 <code>Get-FileHash .\{{ $t.filename }} -Algorithm SHA256</code>，与下方校验值比对。</p>
+        <p>Windows SmartScreen 可能提示「Windows 已保护你的电脑」。这是因为个人项目未购买代码签名证书，并非文件本身有问题。</p>
+        <p>继续运行的方法：在拦截提示窗口中点击「更多信息」，再点击「仍要运行」。</p>
+        <p>如需自行核对文件完整性，可在解压前用 PowerShell 执行 <code>Get-FileHash .\{{ $t.filename }} -Algorithm SHA256</code>，与下方校验值比对。</p>
         <details class="tool-hash">
           <summary>查看 SHA256 校验值</summary>
           <code class="js-hash">{{ if $t.sha256 }}{{ $t.sha256 }}{{ else }}尚未提供{{ end }}</code>
-          <p class="tool-notice__pending">该值由 GitHub 在接收安装包时计算。</p>
+          <p class="tool-notice__pending">该值对应 v{{ $t.version }} 官方发布压缩包。</p>
         </details>
       </div>
     </section>
@@ -131,36 +131,36 @@
       </div>
       <div class="tool-grid">
         <article class="tool-card">
-          <h3>12 分类 · 99 模块 · 9 预设</h3>
-          <p>按隐私、外观、游戏、系统功能等分类组织，模块定义使用 JSON 描述（<code>schemaVersion=2</code>），每个操作都有稳定的 <code>operationId</code>。</p>
+          <h3>12 分类 · 102 模块 · 9 预设</h3>
+          <p>覆盖隐私遥测、AI / Copilot 屏蔽、服务降级、整夹计划任务禁用、禁止 Windows Update 推驱动、Office 遥测关闭与外观手感定制，支持整组预设一键应用与撤销。</p>
         </article>
         <article class="tool-card">
-          <h3>预设包一键应用</h3>
-          <p>内置隐私保护、关闭 AI 相关功能、游戏优化等预设组合，另含资源管理器、任务栏、游戏与 GPU、系统功能等专项预设包。</p>
+          <h3>Material Design 3 动态取色</h3>
+          <p>无边框大圆角窗口，内置 6 粒预设种子色与任意自选色盘，实时重算整套 tonal 色板并支持深浅色无缝切换。</p>
         </article>
         <article class="tool-card">
-          <h3>界面与外观自定义</h3>
-          <p>UI 分类下提供 24 项外观调整，可在应用内直接修改并随时还原。</p>
+          <h3>原子事务账本与漂移检测</h3>
+          <p>写入前捕获精确原值快照，写入后读回核对防静默写保护；支持单条/批量回滚，并自动检测 Windows 大更新造成的配置漂移。</p>
         </article>
         <article class="tool-card">
-          <h3>电源方案导入</h3>
-          <p>内置 AMD 与 Intel 平台的电源方案文件（<code>.pow</code>），一键导入对应平台的最优电源计划。</p>
+          <h3>垃圾清理与并发磁盘分析</h3>
+          <p>扫描清理 8 类系统/更新/着色器/缩略图缓存；内置 Rust <code>rayon</code> 多线程扫盘，几秒定位占用最大的目录与大文件。</p>
         </article>
         <article class="tool-card">
-          <h3>权限自检测与 UAC 提权</h3>
-          <p>启动时自动检测管理员权限，需要写入系统设置时通过 UAC 自动提权，无需手动右键以管理员身份运行。</p>
+          <h3>网络、DNS 测速与 Wi-Fi</h3>
+          <p>异步并发测速 6 家主流公共 DNS、按网卡一键切换或恢复 DHCP、Hosts 编辑器（保存前自动备份）以及一键查看已保存 Wi-Fi 密码。</p>
         </article>
         <article class="tool-card">
-          <h3>事务账本 v2</h3>
-          <p>每次修改都写入回滚账本：原子写入、逐项 <code>.bak</code> 备份、命名 Mutex 防止并发冲突，账本损坏时采取 fail-closed 策略而非盲目继续。</p>
+          <h3>软件、启动项与右键菜单</h3>
+          <p>集成 WinGet 装机与全量升级、已装软件卸载、UWP 白名单保护卸载、开机启动项无损启禁、第三方右键菜单无损隐藏与文件占用解锁。</p>
         </article>
         <article class="tool-card">
-          <h3>批量执行前自动创建还原点</h3>
-          <p>在批量应用修改前自动创建系统还原点，出现问题可以直接回退到操作前的状态。</p>
+          <h3>硬件诊断与电池健康</h3>
+          <p>实时采样 CPU、内存与磁盘占用，支持读取主板、BIOS、多显卡、内存规格及笔记本电池满充/设计容量健康度。</p>
         </article>
         <article class="tool-card">
-          <h3>高风险操作二次确认</h3>
-          <p>高风险模块不会静默执行，需要手动输入 <code>yes</code> 确认后才会应用。</p>
+          <h3>配置导出 / 导入与检查更新</h3>
+          <p>一键把当前生效配置导出为 JSON，重装系统或帮朋友配机直接导入重放；设置页内置 GitHub Releases 一键检查更新。</p>
         </article>
       </div>
     </section>
@@ -171,56 +171,56 @@
         <h2>架构与可信度</h2>
         <span class="en">Architecture</span>
       </div>
-      <p class="section-intro">项目分为两层：一套负责实际修改系统的 PowerShell 引擎，和一个只做界面与调度的桌面应用。敏感写入不经过应用本身，而是交给独立的特权执行服务完成。</p>
+      <p class="section-intro">v0.2.0 彻底放弃了旧版 WPF + PowerShell 5.1 的跨进程架构，全面重写为 Rust 原生核心 + Tauri 2 桌面外壳，便携包体积从 69 MB 缩减至约 1.8 MB。</p>
       <div class="tool-grid">
         <div class="tool-card">
-          <h3>PowerShell 引擎</h3>
-          <p><code>toolkit.ps1</code> 配合 <code>lib/</code> 与 <code>config/</code>，负责模块执行、回滚账本与还原点管理。也可以脱离界面单独运行，并支持只读预检。</p>
+          <h3>Rust 原生系统引擎</h3>
+          <p>40 个原生命令直接操作注册表、服务、计划任务、电源计划、磁盘并发遍历与异步网络探测，零外部脚本依赖，启动秒开。</p>
         </div>
         <div class="tool-card">
-          <h3>WPF 桌面应用</h3>
-          <p>以普通权限运行，通过命名管道与 session nonce 与特权执行服务通信，界面层不直接持有系统写入权限。</p>
+          <h3>Tauri 2 + MD3 前端</h3>
+          <p>复用系统自带 WebView2，无额外运行库负担；目录与预设全部数据驱动（JSON），事务账本本地原子落盘，随时可审计。</p>
         </div>
       </div>
-      <p class="tool-footnote">测试覆盖 238 个用例（契约 41 · 执行主机 31 · 桌面应用 166），可用 <code>dotnet test BaiWindowsTools.slnx -c Release</code> 复现。</p>
+      <p class="tool-footnote">绿色便携模式下带有 <code>portable.marker</code>，回滚账本直接保存在程序同目录 <code>state/journal.json</code>，不污染系统盘。</p>
     </section>
 
-    <!-- ============ 系统要求与安装 ============ -->
+    <!-- ============ 系统要求与使用 ============ -->
     <section class="editorial-sec tool-sec">
       <div class="sec-head">
-        <h2>系统要求与安装</h2>
+        <h2>系统要求与使用</h2>
         <span class="en">Requirements</span>
       </div>
       <ul class="kv tool-req">
         <li><span>操作系统</span><b>Windows 10 / 11（64 位）</b></li>
         <li><span>系统架构</span><b>x64</b></li>
-        <li><span>所需权限</span><b>修改系统设置时需要管理员权限，首次启动自动触发 UAC 提权</b></li>
-        <li><span>依赖组件</span><b>引擎脚本与配置随安装包部署，无需额外准备运行环境</b></li>
+        <li><span>所需权限</span><b>启动时自动请求管理员权限（UAC）</b></li>
+        <li><span>依赖组件</span><b>绿色便携解压即用，复用系统自带 WebView2，无需安装额外运行库</b></li>
       </ul>
       <ol class="tool-steps">
         <li>
           <span class="tool-steps__num mono">01</span>
           <div>
-            <strong>下载安装包</strong>
-            <p>点击上方按钮下载 <code>{{ $t.filename }}</code>。</p>
+            <strong>下载便携压缩包</strong>
+            <p>点击上方按钮下载 <code>{{ $t.filename }}</code>（约 1.8 MB）。</p>
           </div>
         </li>
         <li>
           <span class="tool-steps__num mono">02</span>
           <div>
-            <strong>运行安装向导</strong>
-            <p>双击安装包，按向导提示完成安装；若出现 SmartScreen 拦截，选择「更多信息 → 仍要运行」。</p>
+            <strong>解压到任意目录</strong>
+            <p>将压缩包内的 <code>BaiTweak.exe</code>、<code>config/</code> 等文件解压到同一个文件夹。</p>
           </div>
         </li>
         <li>
           <span class="tool-steps__num mono">03</span>
           <div>
-            <strong>启动并授权</strong>
-            <p>首次启动会请求管理员权限，确认后即可进入主界面。不需要时可通过「应用和功能」卸载。</p>
+            <strong>双击运行</strong>
+            <p>双击 <code>BaiTweak.exe</code> 并通过 UAC 管理员授权即可使用；若出现 SmartScreen 拦截，点「更多信息 → 仍要运行」。</p>
           </div>
         </li>
       </ol>
-      <p class="tool-footnote">进阶用法：引擎支持只读预检，可在不修改任何设置的前提下检查环境，命令为 <code>toolkit.ps1 -Validate</code>。</p>
+      <p class="tool-footnote">提示：软件「日志与设置」页内置检查更新功能，默认指向 <code>bai0131/BaiTweak</code>，有新版本时可一键跳转下载。</p>
     </section>
 
     <!-- ============ 开源与声明 ============ -->
@@ -229,10 +229,10 @@
         <h2>开源与声明</h2>
         <span class="en">Open Source</span>
       </div>
-      <p class="section-intro">项目代码托管在 GitHub，欢迎提交问题、建议或参与改进：<a class="read-link" href="{{ $t.repourl }}" target="_blank" rel="noopener">github.com/bai0131/BaiWindowsTools ↗</a></p>
+      <p class="section-intro">项目代码托管在 GitHub，欢迎提交问题、建议或参与改进：<a class="read-link" href="{{ $t.repourl }}" target="_blank" rel="noopener">github.com/bai0131/BaiTweak ↗</a></p>
       <div class="tool-cta-final">
         <a class="tool-btn tool-btn--primary js-download" href="{{ $t.downloadurl }}">
-          <span class="tool-btn__label">下载安装包</span>
+          <span class="tool-btn__label">下载绿色便携版</span>
           <span class="mono">↓</span>
         </a>
       </div>
@@ -242,7 +242,7 @@
 
 <script>
 (function () {
-  var API = "https://api.github.com/repos/bai0131/BaiWindowsTools/releases/latest";
+  var API = "https://api.github.com/repos/bai0131/BaiTweak/releases/latest";
   var RELEASES = "{{ $t.releasesurl }}";
   var buttons = document.querySelectorAll("#tools-page .js-download");
   var versionEls = document.querySelectorAll("#tools-page .js-version");
@@ -275,7 +275,7 @@
         if (!rel) return;
         var asset = null, assets = rel.assets || [];
         for (var i = 0; i < assets.length; i++) {
-          if (/-x64-setup\.exe$/i.test(assets[i].name)) { asset = assets[i]; break; }
+          if (/-x64-(portable\.zip|setup\.exe)$/i.test(assets[i].name)) { asset = assets[i]; break; }
         }
         if (asset) {
           for (var j = 0; j < buttons.length; j++) buttons[j].setAttribute("href", asset.browser_download_url);

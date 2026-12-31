@@ -1,20 +1,348 @@
 {{ define "main" }}
+{{ $t := .Params.tool }}
 <div class="wrap">
-  <section class="editorial-sec editorial-sec--top">
-    <div class="sec-head">
-      <h2>项目</h2>
-      <span class="en">Projects</span>
+  <article id="tools-page" class="tool-detail">
+    <div class="crumb">
+      <a href="{{ "/projects/" | relURL }}">← 项目列表</a>
+      <span>/</span>
+      <span>{{ $t.name }}</span>
     </div>
-    <p class="section-intro">折腾出来的东西都放在这里。工具、网站，还有一些没做完的想法——做完的写成文章，没做完的先记在 GitHub 上。</p>
-    {{- partial "project_cards.html" . -}}
-  </section>
 
-  <section class="editorial-sec">
-    <div class="sec-head">
-      <h2>技术栈索引</h2>
-      <span class="en">Index of Tools</span>
-    </div>
-    {{- partial "tech_index.html" . -}}
-  </section>
+    <!-- ============ 产品头图区 ============ -->
+    <header class="tool-hero">
+      <img class="tool-hero__icon" src="/img/baiwindowstools.ico" alt="{{ $t.name }} 应用图标" width="76" height="76">
+      <div class="tool-hero__info">
+        <span class="tag">PROJECT · P.01</span>
+        <h1 class="tool-hero__name">{{ $t.name }}</h1>
+        <p class="tool-hero__cn">{{ $t.cnname }}</p>
+        <p class="tool-hero__tagline">{{ $t.tagline }}</p>
+        <div class="chips tool-hero__badges">
+          <span class="chip-accent js-version">v{{ $t.version }}</span>
+          <span>{{ $t.platform }}</span>
+          <span>开源免费</span>
+        </div>
+      </div>
+    </header>
+
+    {{ with $t.gallery }}
+    <!-- ============ 产品预览（自动轮播） ============ -->
+    <section class="editorial-sec tool-sec">
+      <div class="sec-head">
+        <h2>产品预览</h2>
+        <span class="en">Preview</span>
+      </div>
+      <div class="tool-carousel" id="tool-carousel">
+        <div class="tool-carousel__viewport">
+          <div class="tool-carousel__track" id="tool-carousel-track">
+            {{ range $i, $s := . }}
+            <div class="tool-carousel__slide" data-index="{{ $i }}" data-caption="{{ $s.caption }}"{{ if $i }} aria-hidden="true"{{ end }}>
+              <img class="tool-carousel__img" src="{{ $s.src }}" alt="{{ $s.alt }}"{{ if $i }} loading="lazy"{{ end }}>
+            </div>
+            {{ end }}
+          </div>
+          <button class="tool-carousel__nav tool-carousel__nav--prev" type="button" aria-label="上一张">←</button>
+          <button class="tool-carousel__nav tool-carousel__nav--next" type="button" aria-label="下一张">→</button>
+        </div>
+        <div class="tool-carousel__bar">
+          <p class="tool-carousel__cap" id="tool-carousel-cap">{{ (index . 0).caption }}</p>
+          <div class="tool-carousel__dots" id="tool-carousel-dots">
+            {{ range $i, $s := . }}
+            <button class="tool-carousel__dot{{ if not $i }} is-active{{ end }}" type="button" data-index="{{ $i }}" aria-label="查看第 {{ add $i 1 }} 张"></button>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- ============ 下载区 ============ -->
+    <section class="editorial-sec tool-sec">
+      <div class="sec-head">
+        <h2>软件下载</h2>
+        <span class="en">Download</span>
+      </div>
+      <div class="tool-download">
+        <a class="tool-btn tool-btn--primary js-download" href="{{ $t.downloadurl }}">
+          <span class="tool-btn__label">下载安装包</span>
+          <span class="mono">↓</span>
+        </a>
+
+        {{ with $t.mirrors }}
+        <div class="tool-mirrors">
+          <p class="tool-mirrors__label mono">其他下载方式 / MIRRORS</p>
+          <div class="tool-mirrors__list">
+            {{ range . }}
+            <a class="tool-mirror" href="{{ .url }}" target="_blank" rel="noopener">
+              <span class="tool-mirror__name">{{ .name }} ↗</span>
+              {{ with .note }}<span class="tool-mirror__note">{{ . }}</span>{{ end }}
+            </a>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+
+        <div class="tool-download__alt">
+          <a class="tool-btn tool-btn--ghost" href="{{ $t.releasesurl }}" target="_blank" rel="noopener">查看全部版本 ↗</a>
+          <a class="tool-btn tool-btn--ghost" href="{{ $t.repourl }}" target="_blank" rel="noopener">浏览源码 ↗</a>
+        </div>
+
+        <dl class="tool-meta">
+          <div class="tool-meta__cell">
+            <dt>版本</dt>
+            <dd class="js-version mono">v{{ $t.version }}</dd>
+          </div>
+          <div class="tool-meta__cell">
+            <dt>发布日期</dt>
+            <dd class="mono"><time id="tool-date" datetime="{{ $t.releasedate }}">{{ $t.releasedate }}</time></dd>
+          </div>
+          <div class="tool-meta__cell">
+            <dt>文件大小</dt>
+            <dd id="tool-size" class="mono">{{ $t.filesize }}</dd>
+          </div>
+          <div class="tool-meta__cell">
+            <dt>支持系统</dt>
+            <dd>{{ $t.platform }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- ============ 未签名说明 ============ -->
+      <div class="tool-notice">
+        <div class="tool-notice__head">
+          <span class="mono">NOTICE</span>
+          <strong>安装包暂未做代码签名</strong>
+        </div>
+        <p>Windows SmartScreen 可能提示「Windows 已保护你的电脑」。这是因为本项目的安装包未购买代码签名证书（个人项目成本较高），并非文件本身有问题。</p>
+        <p>继续安装的方法：在拦截提示窗口中点击「更多信息」，再点击「仍要运行」。</p>
+        <p>如需自行核对文件完整性，可在安装前用 PowerShell 执行 <code>Get-FileHash .\{{ $t.filename }} -Algorithm SHA256</code>，与下方校验值比对。</p>
+        <details class="tool-hash">
+          <summary>查看 SHA256 校验值</summary>
+          <code class="js-hash">{{ if $t.sha256 }}{{ $t.sha256 }}{{ else }}尚未提供{{ end }}</code>
+          <p class="tool-notice__pending">该值由 GitHub 在接收安装包时计算。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 功能特性 ============ -->
+    <section class="editorial-sec tool-sec">
+      <div class="sec-head">
+        <h2>功能特性</h2>
+        <span class="en">Features</span>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <h3>12 分类 · 99 模块 · 9 预设</h3>
+          <p>按隐私、外观、游戏、系统功能等分类组织，模块定义使用 JSON 描述（<code>schemaVersion=2</code>），每个操作都有稳定的 <code>operationId</code>。</p>
+        </article>
+        <article class="tool-card">
+          <h3>预设包一键应用</h3>
+          <p>内置隐私保护、关闭 AI 相关功能、游戏优化等预设组合，另含资源管理器、任务栏、游戏与 GPU、系统功能等专项预设包。</p>
+        </article>
+        <article class="tool-card">
+          <h3>界面与外观自定义</h3>
+          <p>UI 分类下提供 24 项外观调整，可在应用内直接修改并随时还原。</p>
+        </article>
+        <article class="tool-card">
+          <h3>电源方案导入</h3>
+          <p>内置 AMD 与 Intel 平台的电源方案文件（<code>.pow</code>），一键导入对应平台的最优电源计划。</p>
+        </article>
+        <article class="tool-card">
+          <h3>权限自检测与 UAC 提权</h3>
+          <p>启动时自动检测管理员权限，需要写入系统设置时通过 UAC 自动提权，无需手动右键以管理员身份运行。</p>
+        </article>
+        <article class="tool-card">
+          <h3>事务账本 v2</h3>
+          <p>每次修改都写入回滚账本：原子写入、逐项 <code>.bak</code> 备份、命名 Mutex 防止并发冲突，账本损坏时采取 fail-closed 策略而非盲目继续。</p>
+        </article>
+        <article class="tool-card">
+          <h3>批量执行前自动创建还原点</h3>
+          <p>在批量应用修改前自动创建系统还原点，出现问题可以直接回退到操作前的状态。</p>
+        </article>
+        <article class="tool-card">
+          <h3>高风险操作二次确认</h3>
+          <p>高风险模块不会静默执行，需要手动输入 <code>yes</code> 确认后才会应用。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 架构与可信度 ============ -->
+    <section class="editorial-sec tool-sec">
+      <div class="sec-head">
+        <h2>架构与可信度</h2>
+        <span class="en">Architecture</span>
+      </div>
+      <p class="section-intro">项目分为两层：一套负责实际修改系统的 PowerShell 引擎，和一个只做界面与调度的桌面应用。敏感写入不经过应用本身，而是交给独立的特权执行服务完成。</p>
+      <div class="tool-grid">
+        <div class="tool-card">
+          <h3>PowerShell 引擎</h3>
+          <p><code>toolkit.ps1</code> 配合 <code>lib/</code> 与 <code>config/</code>，负责模块执行、回滚账本与还原点管理。也可以脱离界面单独运行，并支持只读预检。</p>
+        </div>
+        <div class="tool-card">
+          <h3>WPF 桌面应用</h3>
+          <p>以普通权限运行，通过命名管道与 session nonce 与特权执行服务通信，界面层不直接持有系统写入权限。</p>
+        </div>
+      </div>
+      <p class="tool-footnote">测试覆盖 238 个用例（契约 41 · 执行主机 31 · 桌面应用 166），可用 <code>dotnet test BaiWindowsTools.slnx -c Release</code> 复现。</p>
+    </section>
+
+    <!-- ============ 系统要求与安装 ============ -->
+    <section class="editorial-sec tool-sec">
+      <div class="sec-head">
+        <h2>系统要求与安装</h2>
+        <span class="en">Requirements</span>
+      </div>
+      <ul class="kv tool-req">
+        <li><span>操作系统</span><b>Windows 10 / 11（64 位）</b></li>
+        <li><span>系统架构</span><b>x64</b></li>
+        <li><span>所需权限</span><b>修改系统设置时需要管理员权限，首次启动自动触发 UAC 提权</b></li>
+        <li><span>依赖组件</span><b>引擎脚本与配置随安装包部署，无需额外准备运行环境</b></li>
+      </ul>
+      <ol class="tool-steps">
+        <li>
+          <span class="tool-steps__num mono">01</span>
+          <div>
+            <strong>下载安装包</strong>
+            <p>点击上方按钮下载 <code>{{ $t.filename }}</code>。</p>
+          </div>
+        </li>
+        <li>
+          <span class="tool-steps__num mono">02</span>
+          <div>
+            <strong>运行安装向导</strong>
+            <p>双击安装包，按向导提示完成安装；若出现 SmartScreen 拦截，选择「更多信息 → 仍要运行」。</p>
+          </div>
+        </li>
+        <li>
+          <span class="tool-steps__num mono">03</span>
+          <div>
+            <strong>启动并授权</strong>
+            <p>首次启动会请求管理员权限，确认后即可进入主界面。不需要时可通过「应用和功能」卸载。</p>
+          </div>
+        </li>
+      </ol>
+      <p class="tool-footnote">进阶用法：引擎支持只读预检，可在不修改任何设置的前提下检查环境，命令为 <code>toolkit.ps1 -Validate</code>。</p>
+    </section>
+
+    <!-- ============ 开源与声明 ============ -->
+    <section class="editorial-sec tool-sec">
+      <div class="sec-head">
+        <h2>开源与声明</h2>
+        <span class="en">Open Source</span>
+      </div>
+      <p class="section-intro">项目代码托管在 GitHub，欢迎提交问题、建议或参与改进：<a class="read-link" href="{{ $t.repourl }}" target="_blank" rel="noopener">github.com/bai0131/BaiWindowsTools ↗</a></p>
+      <div class="tool-cta-final">
+        <a class="tool-btn tool-btn--primary js-download" href="{{ $t.downloadurl }}">
+          <span class="tool-btn__label">下载安装包</span>
+          <span class="mono">↓</span>
+        </a>
+      </div>
+    </section>
+  </article>
 </div>
+
+<script>
+(function () {
+  var API = "https://api.github.com/repos/bai0131/BaiWindowsTools/releases/latest";
+  var RELEASES = "{{ $t.releasesurl }}";
+  var buttons = document.querySelectorAll("#tools-page .js-download");
+  var versionEls = document.querySelectorAll("#tools-page .js-version");
+  var dateEl = document.getElementById("tool-date");
+  var sizeEl = document.getElementById("tool-size");
+  var hashEl = document.querySelector("#tools-page .js-hash");
+
+  if (typeof fetch === "function") {
+    function degradeToReleases() {
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute("href", RELEASES);
+        buttons[i].setAttribute("target", "_blank");
+        buttons[i].setAttribute("rel", "noopener");
+        var label = buttons[i].querySelector(".tool-btn__label");
+        if (label) label.textContent = "前往发布页下载";
+      }
+    }
+    function formatSize(bytes) {
+      if (!bytes) return "";
+      var mb = bytes / 1048576;
+      return "约 " + (mb >= 10 ? Math.round(mb) : mb.toFixed(1)) + " MB";
+    }
+    fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (res) {
+        if (res.status === 404) { degradeToReleases(); return null; }
+        if (!res.ok) return null;
+        return res.json();
+      })
+      .then(function (rel) {
+        if (!rel) return;
+        var asset = null, assets = rel.assets || [];
+        for (var i = 0; i < assets.length; i++) {
+          if (/-x64-setup\.exe$/i.test(assets[i].name)) { asset = assets[i]; break; }
+        }
+        if (asset) {
+          for (var j = 0; j < buttons.length; j++) buttons[j].setAttribute("href", asset.browser_download_url);
+          if (sizeEl && asset.size) sizeEl.textContent = formatSize(asset.size);
+          if (hashEl && asset.digest) hashEl.textContent = String(asset.digest).replace(/^sha256:/, "");
+        } else {
+          degradeToReleases();
+        }
+        var tag = String(rel.tag_name || "").replace(/^v/, "");
+        if (tag) {
+          for (var k = 0; k < versionEls.length; k++) versionEls[k].textContent = "v" + tag;
+        }
+        if (dateEl && rel.published_at) {
+          var d = new Date(rel.published_at);
+          if (!isNaN(d.getTime())) {
+            var iso = d.toISOString().slice(0, 10);
+            dateEl.textContent = iso;
+            dateEl.setAttribute("datetime", iso);
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
+  /* 预览图轮播 */
+  var root = document.getElementById("tool-carousel");
+  if (!root) return;
+  var track = document.getElementById("tool-carousel-track");
+  var capEl = document.getElementById("tool-carousel-cap");
+  var slides = Array.prototype.slice.call(track.querySelectorAll(".tool-carousel__slide"));
+  var dots = Array.prototype.slice.call(root.querySelectorAll(".tool-carousel__dot"));
+  if (slides.length < 2) return;
+
+  var index = 0, timer = null;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function render() {
+    track.style.transform = "translateX(" + (-index * 100) + "%)";
+    slides.forEach(function (s, i) { i === index ? s.removeAttribute("aria-hidden") : s.setAttribute("aria-hidden", "true"); });
+    dots.forEach(function (d, i) { d.classList.toggle("is-active", i === index); });
+    if (capEl) capEl.textContent = slides[index].getAttribute("data-caption") || "";
+  }
+  function go(t) { index = (t + slides.length) % slides.length; render(); }
+  function start() { if (!reduceMotion && !timer) timer = setInterval(function () { go(index + 1); }, 5000); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function restart() { stop(); start(); }
+
+  var prev = root.querySelector(".tool-carousel__nav--prev");
+  var next = root.querySelector(".tool-carousel__nav--next");
+  if (prev) prev.addEventListener("click", function () { go(index - 1); restart(); });
+  if (next) next.addEventListener("click", function () { go(index + 1); restart(); });
+  dots.forEach(function (dot) {
+    dot.addEventListener("click", function () { go(parseInt(dot.getAttribute("data-index"), 10) || 0); restart(); });
+  });
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", start);
+  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+
+  var startX = null;
+  root.addEventListener("touchstart", function (e) { startX = e.touches && e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  root.addEventListener("touchend", function (e) {
+    if (startX === null || !e.changedTouches || e.changedTouches.length !== 1) return;
+    var dx = e.changedTouches[0].clientX - startX; startX = null;
+    if (Math.abs(dx) >= 40) { go(dx < 0 ? index + 1 : index - 1); restart(); }
+  }, { passive: true });
+
+  render();
+  start();
+})();
+</script>
 {{ end }}

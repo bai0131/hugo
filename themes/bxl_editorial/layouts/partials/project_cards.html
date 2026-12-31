@@ -1,13 +1,12 @@
 {{- $toolsPage := site.GetPage "/tools" -}}
 {{- $t := cond (ne $toolsPage nil) $toolsPage.Params.tool dict -}}
 {{- $repoUrl := $t.repourl | default "https://github.com/bai0131/BaiWindowsTools" -}}
-{{- $dlUrl := $t.downloadurl | default $repoUrl -}}
 {{- $ver := $t.version | default "0.1.0" -}}
 {{- $ghUser := site.Params.github | default "bai0131" -}}
 <div class="grid">
   <article class="card">
     <span class="idx">P.01</span>
-    <h3>BaiWindowsTools</h3>
+    <h3><a href="{{ "/tools/" | relURL }}">BaiWindowsTools</a></h3>
     <p>给 Windows 做优化的工具。99 个模块、12 个分类，每一处修改都记下原值，随时一键还原。</p>
     <div class="chips">
       <span>Windows</span>
@@ -17,7 +16,7 @@
     <div class="foot">
       <span>v{{ $ver }} · 99 模块</span>
       <span class="foot-links">
-        <a href="{{ $dlUrl }}" target="_blank" rel="noopener">下载 ↗</a>
+        <a href="{{ "/tools/" | relURL }}">详情与下载 →</a>
         <a href="{{ $repoUrl }}" target="_blank" rel="noopener">GitHub ↗</a>
       </span>
     </div>

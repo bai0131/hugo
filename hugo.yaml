@@ -35,7 +35,7 @@ menus:
       url: /posts/
       weight: 20
     - name: 项目
-      url: /tools/
+      url: /projects/
       weight: 30
     - name: 关于
       url: /about/

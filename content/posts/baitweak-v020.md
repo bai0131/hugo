@@ -7,6 +7,8 @@ categories: ["技术"]
 author: "Bai"
 ---
 
+![BaiTweak v0.2.0 宣传图](/img/tools/baitweak-v020-promo.jpg)
+
 上一版 `BaiWindowsTools v0.1.0` 跑通之后用了一段时间，越用越觉得它身上背的历史包袱太重了：WPF 界面 + 提权执行服务 + PowerShell 5.1 引擎三层来回倒腾，光是自包含安装包就有 69 MB，改一点功能还要顾及跨进程管道、编码和脚本兼容性。
 
 与其在旧架子上继续打补丁，不如直接推倒重来。于是就有了现在的第二版——改名 **BaiTweak**，版本号 **v0.2.0**，技术栈彻底换成 **Rust + Tauri 2 + Material Design 3**。
@@ -58,7 +60,7 @@ Get-FileHash .\BaiTweak-v0.2.0-win-x64-portable.zip -Algorithm SHA256
 v0.2.0 便携包的 SHA256：
 
 ```text
-2d2cf95ea1181ea1dbc03de4cadb45bfbfc1c562d5f52ae0802da3743f97194b
+de5dfd3edf7a566f3cbfce88dd877d44889168ec20dfc43395b6e856641fc9b5
 ```
 
 ## 写在后面
